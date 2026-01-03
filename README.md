@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚗 AutosChile - Marketplace de Vehículos
 
-## Getting Started
+Una aplicación web moderna para comprar y vender autos nuevos y usados en Chile.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=flat-square&logo=prisma)
+
+## ✨ Características
+
+- 🏠 **Página principal** con buscador y filtros rápidos
+- 🔍 **Búsqueda avanzada** por marca, modelo, precio, año, región, etc.
+- 📝 **Publicación de vehículos** con fotos y detalles completos
+- 👤 **Autenticación** con registro e inicio de sesión
+- 📱 **Diseño responsive** para móvil y escritorio
+- 💚 **Contacto por WhatsApp** directo con vendedores
+- 🇨🇱 **Localizado para Chile** (regiones, comunas, formato CLP)
+
+## 🚀 Inicio Rápido
+
+### Requisitos
+
+- Node.js 18+ 
+- npm o yarn
+
+### Instalación
 
 ```bash
+# Clonar el repositorio
+git clone <repo-url>
+cd app_test_fco
+
+# Instalar dependencias
+npm install
+
+# Configurar base de datos
+npx prisma migrate dev
+
+# Iniciar servidor de desarrollo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Usuario de Prueba
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+Email: demo@autoschile.cl
+Contraseña: demo123
+```
 
-## Learn More
+## 📁 Estructura del Proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── prisma/
+│   ├── schema.prisma    # Esquema de base de datos
+│   ├── seed.ts          # Datos de ejemplo
+│   └── dev.db           # Base de datos SQLite
+├── src/
+│   ├── app/
+│   │   ├── api/         # API Routes
+│   │   ├── auth/        # Páginas de autenticación
+│   │   ├── vehiculos/   # Páginas de vehículos
+│   │   ├── publicar/    # Página para publicar
+│   │   └── mis-vehiculos/ # Dashboard del usuario
+│   ├── components/      # Componentes React
+│   ├── lib/             # Utilidades y configuración
+│   └── types/           # Tipos TypeScript
+└── context/             # Documentación del proyecto
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Stack Tecnológico
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Tecnología | Uso |
+|------------|-----|
+| **Next.js 14** | Framework full-stack con App Router |
+| **TypeScript** | Tipado estático |
+| **Tailwind CSS 4** | Estilos y diseño |
+| **Prisma 6** | ORM y migraciones |
+| **SQLite** | Base de datos local |
+| **NextAuth.js** | Autenticación |
+| **bcryptjs** | Encriptación de contraseñas |
 
-## Deploy on Vercel
+## 📜 Scripts Disponibles
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev      # Servidor de desarrollo
+npm run build    # Build de producción
+npm run start    # Iniciar producción
+npm run lint     # Verificar código
+npm run db:seed  # Poblar base de datos
+npm run db:reset # Resetear y poblar BD
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔧 Variables de Entorno
+
+Crea un archivo `.env` con:
+
+```env
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="tu-secreto-super-seguro"
+NEXTAUTH_URL="http://localhost:3000"
+```
+
+## 📱 Capturas de Pantalla
+
+### Página Principal
+- Hero con buscador
+- Filtros rápidos por marca
+- Búsqueda por región
+
+### Listado de Vehículos
+- Grid responsive de tarjetas
+- Filtros laterales
+- Vista de precio y características
+
+### Detalle de Vehículo
+- Galería de imágenes
+- Especificaciones completas
+- Contacto por WhatsApp
+
+### Publicar Vehículo
+- Formulario completo
+- Selector de marca y modelo
+- URLs de imágenes
+
+## 🚧 Próximas Mejoras (Post-MVP)
+
+- [ ] Upload de imágenes (Cloudinary/S3)
+- [ ] Sistema de favoritos
+- [ ] Chat integrado entre usuarios
+- [ ] Notificaciones por email
+- [ ] Panel de administración
+- [ ] Búsqueda por mapa
+- [ ] Historial de visitas
+- [ ] Comparador de vehículos
+
+## 📄 Licencia
+
+MIT © 2026 AutosChile
+
+---
+
+Hecho con ❤️ en Chile 🇨🇱

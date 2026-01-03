@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  nombre    String
+  telefono  String?
+  region    String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  vehiculos Vehiculo[]
+}
+
+model Vehiculo {
+  id           String   @id @default(cuid())
+  marca        String
+  modelo       String
+  año          Int
+  precio       Int
+  kilometraje  Int
+  combustible  String   // BENCINA, DIESEL, ELECTRICO, HIBRIDO
+  transmision  String   // MANUAL, AUTOMATICO
+  condicion    String   // NUEVO, USADO
+  color        String
+  descripcion  String
+  imagenes     String   // JSON array of URLs
+  region       String
+  comuna       String
+  publicado    Boolean  @default(true)
+  destacado    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  usuarioId    String
+  usuario      Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([marca])
+  @@index([precio])
+  @@index([region])
+  @@index([condicion])
+}
